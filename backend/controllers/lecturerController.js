@@ -1,14 +1,12 @@
 const Attendance = require('../models/Attendance');
 const CIE = require('../models/CIE');
-const mongoose = require('mongoose'); // ⚠️ REQUIRED FOR EXPLICIT CASTING
+const mongoose = require('mongoose'); 
 
-// --- 📅 ATTENDANCE ENDPOINTS ---
 
 exports.saveAttendance = async (req, res) => {
   try {
     const { records } = req.body;
     
-    // 1. Prevent "Empty Batch" Server Crash
     if (!records || records.length === 0) {
       return res.status(400).json({ message: "No students found in this section to save." });
     }
@@ -16,7 +14,6 @@ exports.saveAttendance = async (req, res) => {
     const ops = records.map(rec => ({
       updateOne: {
         filter: { 
-          // 2. Explicitly cast to ObjectId to prevent Mongoose matching errors
           studentId: new mongoose.Types.ObjectId(rec.studentId), 
           subject: rec.subject, 
           date: rec.date 
@@ -50,19 +47,15 @@ exports.getAttendance = async (req, res) => {
   }
 };
 
-// --- 📝 CIE MARKS ENDPOINTS ---
-
 exports.saveCIE = async (req, res) => {
   try {
     const { records } = req.body;
     
-    // 1. Prevent "Empty Batch" Server Crash
     if (!records || records.length === 0) {
       return res.status(400).json({ message: "No students found in this section to save." });
     }
 
     const ops = records.map(rec => {
-      // 3. Prevent CastError: Convert empty strings ('') to null so the Number schema doesn't crash
       const cie1 = rec.cie1 === '' ? null : Number(rec.cie1);
       const cie2 = rec.cie2 === '' ? null : Number(rec.cie2);
       const cie3 = rec.cie3 === '' ? null : Number(rec.cie3);
@@ -76,7 +69,7 @@ exports.saveCIE = async (req, res) => {
           update: { 
             $set: {
               ...rec,
-              cie1, cie2, cie3, // Use the cleaned number values
+              cie1, cie2, cie3, 
               studentId: new mongoose.Types.ObjectId(rec.studentId),
               facultyId: new mongoose.Types.ObjectId(rec.facultyId)
             } 

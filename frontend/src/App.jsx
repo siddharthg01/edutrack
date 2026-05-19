@@ -1,4 +1,3 @@
-// Remove the ModuleSelection import
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
@@ -18,16 +17,11 @@ function App() {
       <Routes>
         <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<Login />} />
-
-        {/* Super Admin Routes - Removed :deptName */}
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/manage/students" element={<SectionManagement />} />
         <Route path="/manage/faculty" element={<FacultyManagement />} />
         <Route path="/manage/subjects" element={<SubjectManagement />} />
-        
-        {/* Lecturer & Student Routes */}
         <Route path="/lecturer-dashboard" element={<LecturerDashboard />} />
-        
         <Route path="/lecturer/attendance/:subject/:semester/:section" element={<LecturerAttendancePage />} />
         <Route path="/lecturer/cie/:subject/:semester/:section" element={<LecturerCIEPage />} />
         <Route path="/signup" element={<StudentSignup />} />

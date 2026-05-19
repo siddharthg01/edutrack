@@ -66,7 +66,7 @@ export default function LecturerDashboard() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {assignedSections.map((assignment, index) => (
               <div key={index} className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100 overflow-hidden flex flex-col">
-                {/* Card Header */}
+                
                 <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-6 text-white">
                   <h3 className="text-xl font-bold mb-1 truncate" title={assignment.subject}>
                     {assignment.subject}
@@ -78,7 +78,6 @@ export default function LecturerDashboard() {
                   </div>
                 </div>
 
-                {/* Card Actions */}
                 <div className="p-6 flex flex-col gap-3 flex-grow justify-end">
                   <button 
                     onClick={() => navigate(`/lecturer/attendance/${encodeURIComponent(assignment.subject)}/${assignment.semester}/${assignment.section}`)}

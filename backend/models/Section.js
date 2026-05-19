@@ -6,4 +6,4 @@ const sectionSchema = new mongoose.Schema({
   semester: { type: String, required: true }
 });
 
-module.exports = mongoose.model('Section', sectionSchema);
+module.exports = mongoose.model('Section', sectionSchema); 

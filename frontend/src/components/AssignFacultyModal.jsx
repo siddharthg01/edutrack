@@ -13,7 +13,6 @@ export default function AssignFacultyModal({ subject, closeModal, refreshData })
 
   const fetchFaculty = async () => {
     try {
-      // 🚀 Use the unified endpoint that fetches both 'CSE' and 'Computer Science'
       const res = await axios.get('http://localhost:5001/api/faculty/list/all');
       setFacultyList(res.data);
     } catch (err) {
@@ -51,7 +50,6 @@ export default function AssignFacultyModal({ subject, closeModal, refreshData })
         </div>
 
         <div className="p-6 space-y-5">
-          {/* Section Selection */}
           <div>
             <label className="block text-sm font-bold text-gray-700 mb-2">Select Section</label>
             <select 
@@ -64,8 +62,6 @@ export default function AssignFacultyModal({ subject, closeModal, refreshData })
               ))}
             </select>
           </div>
-
-          {/* Faculty Selection */}
           <div>
             <label className="block text-sm font-bold text-gray-700 mb-2">Select Faculty Member</label>
             <select 

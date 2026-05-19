@@ -3,8 +3,6 @@ import { useNavigate, useParams } from 'react-router-dom';
 export default function ModuleSelection() {
   const { deptName } = useParams();
   const navigate = useNavigate();
-
-  // Added 'path' to the active modules so they know exactly where to go
   const modules = [
     { name: 'Faculty', icon: '👨‍🏫', active: true, path: `/manage/${deptName}/faculty` },
     { name: 'Students', icon: '🎓', active: true, path: `/manage/${deptName}/students` },
@@ -27,7 +25,6 @@ export default function ModuleSelection() {
           {modules.map((mod) => (
             <div
               key={mod.name}
-              // THIS IS THE FIXED LINE 👇
               onClick={() => mod.active && navigate(mod.path)}
               className={`p-8 rounded-xl shadow-sm border min-h-[180px] flex flex-col items-center justify-center text-center transition-all 
                 ${mod.active 

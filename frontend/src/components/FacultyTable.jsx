@@ -1,10 +1,8 @@
 export default function FacultyTable({ facultyList, refreshData, onView }) {
   
-  // Group by Semester and format the strings
   const groupAssignmentsBySemester = (sections) => {
     if (!sections || sections.length === 0) return null;
     return sections.reduce((acc, curr) => {
-      // Convert "Semester 1" to "Sem-1"
       const semLabel = curr.semester.replace('Semester ', 'Sem-');
       if (!acc[semLabel]) acc[semLabel] = [];
       acc[semLabel].push(curr);
@@ -17,7 +15,6 @@ export default function FacultyTable({ facultyList, refreshData, onView }) {
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="bg-gray-100 border-b">
-            {/* ... Keep SL No, Name, Designation ... */}
             <th className="p-3 text-sm font-semibold text-gray-700 uppercase">SL No.</th>
             <th className="p-3 text-sm font-semibold text-gray-700 uppercase">Faculty Name</th>
             <th className="p-3 text-sm font-semibold text-gray-700 uppercase">Designation</th>
@@ -26,7 +23,6 @@ export default function FacultyTable({ facultyList, refreshData, onView }) {
           </tr>
         </thead>
         <tbody>
-          {/* ... Keep empty state ... */}
           {facultyList.map((faculty, index) => {
             const groupedData = groupAssignmentsBySemester(faculty.assignedSections);
             return (
@@ -37,7 +33,6 @@ export default function FacultyTable({ facultyList, refreshData, onView }) {
                   <span className="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-bold">{faculty.designation}</span>
                 </td>
                 
-                {/* Simplified Sections summary for main table */}
                 <td className="p-3 text-gray-600 pt-4 text-sm">
                    {faculty.assignedSections.length > 0 
                      ? `${faculty.assignedSections.length} assignment(s) active` 

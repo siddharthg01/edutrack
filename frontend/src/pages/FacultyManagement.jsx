@@ -8,7 +8,6 @@ import ViewFacultyModal from '../components/ViewFacultyModal';
 export default function FacultyManagement() {
   const navigate = useNavigate();
   
-  // Hardcoded department since we bypassed the selection screen
   const deptName = 'Computer Science'; 
   
   const [faculty, setFaculty] = useState([]);
@@ -22,7 +21,6 @@ export default function FacultyManagement() {
 
   const fetchFaculty = async () => {
     try {
-      // Hit the new /list/all endpoint instead of passing a department string
       const res = await axios.get('http://localhost:5001/api/faculty/list/all');
       setFaculty(res.data);
     } catch (err) { 

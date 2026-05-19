@@ -33,9 +33,7 @@ mongoose.connect(process.env.MONGO_URI)
   .then(async () => {
     console.log("✅ MongoDB Connected");
     
-    // 🧹 TEMPORARY CLEANUP SCRIPT
     try {
-      // This forces MongoDB to delete the old subjectId indexes and apply the new ones!
       await Attendance.syncIndexes();
       await CIE.syncIndexes();
       console.log("✅ Database Indexes Synced Successfully!");
@@ -63,7 +61,6 @@ app.use('/api/lecturer', require('./routes/lecturerRoutes'));
 
 const PORT = process.env.PORT || 5001;
 
-// 🧹 TEMPORARY CLEANUP SCRIPT
 
 
 

@@ -13,24 +13,19 @@ export default function StudentSubjectDetails() {
 
   useEffect(() => {
     if (user?.id) {
-      // 1. Fetch Subject Info from Dashboard Data API
       axios.get(`http://localhost:5001/api/students/dashboard/${user.id}`)
         .then(res => {
           const currentSub = res.data.find(d => d.subjectId === subjectId);
           setSubjectInfo(currentSub);
         });
 
-      // 2. Fetch specific attendance dates
       axios.get(`http://localhost:5001/api/lecturer/attendance?subjectId=${subjectId}`)
         .then(res => {
-          // Filter out only this student's records
           const myAtt = res.data.filter(r => r.studentId === user.id);
-          // Sort by date descending (newest first)
           myAtt.sort((a, b) => new Date(b.date) - new Date(a.date));
           setAttendanceRecords(myAtt);
         });
 
-      // 3. Fetch specific CIE marks
       axios.get(`http://localhost:5001/api/lecturer/cie?subjectId=${subjectId}`)
         .then(res => {
           const myCie = res.data.find(r => r.studentId === user.id);

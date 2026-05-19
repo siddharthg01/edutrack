@@ -3,18 +3,14 @@ const bcrypt = require('bcryptjs');
 const Student = require('../models/Student');
 const { encrypt, decrypt } = require('../utils/encryption');
 
-// Replace getFacultyByDepartment with this:
-// Replace your existing getAllFaculty with this:
 exports.getAllFaculty = async (req, res) => {
   try {
-    // 🛡️ Fetch BOTH old 'CSE' data and new 'Computer Science' data
     const facultyList = await Faculty.find({ 
       department: { $in: ['Computer Science', 'CSE'] } 
     });
     
     const decryptedList = facultyList.map(faculty => {
       const facultyObj = faculty.toObject();
-      // Safely decrypt passwords for the Super Admin view
       if (faculty.encryptedPassword) {
         facultyObj.decryptedPassword = decrypt(faculty.encryptedPassword);
       } else {
@@ -30,11 +26,10 @@ exports.getAllFaculty = async (req, res) => {
   }
 };
 
-// Inside exports.addFaculty, force the department:
 exports.addFaculty = async (req, res) => {
   try {
     const { name, email, password, designation, degree } = req.body;
-    const department = 'Computer Science'; // Force strict department
+    const department = 'Computer Science'; 
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
@@ -58,11 +53,9 @@ exports.addFaculty = async (req, res) => {
   try {
     const { name, email, password, department, designation, degree } = req.body;
 
-    // 1. Hash with bcrypt (For secure login)
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    // 2. Encrypt with AES (For admin recovery)
     const encryptedPass = encrypt(password);
 
     const newFaculty = new Faculty({
@@ -78,9 +71,6 @@ exports.addFaculty = async (req, res) => {
     res.status(500).json({ message: "Error adding faculty", error });
   }
 };
-// ... (keep updateFaculty if you have it)
-
-// Optional: Update & Delete for future completeness
 exports.updateFaculty = async (req, res) => {
   try {
     const updatedFaculty = await Faculty.findByIdAndUpdate(req.params.id, req.body, { new: true });
@@ -90,10 +80,8 @@ exports.updateFaculty = async (req, res) => {
   }
 };
 
-// 📌 ADD THIS TO THE BOTTOM OF FacultyController.js
 exports.getFacultyDetails = async (req, res) => {
   try {
-    // Populate the subject details inside the assignedSections array
     const faculty = await Faculty.findById(req.params.id)
       .populate('assignedSections.subject', 'subjectName subjectCode _id');
       

@@ -6,12 +6,10 @@ import AssignFacultyModal from '../components/AssignFacultyModal';
 export default function SubjectManagement() {
   const navigate = useNavigate();
   
-  // 1. Hardcode the department name since we removed it from the URL
   const deptName = 'Computer Science'; 
   
   const semestersList = Array.from({ length: 8 }, (_, i) => `Semester ${i + 1}`);
 
-  // 2. Default to Semester 1
   const [semester, setSemester] = useState('Semester 1'); 
   const [subjects, setSubjects] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -23,7 +21,6 @@ export default function SubjectManagement() {
 
   const fetchSubjects = async () => {
     try {
-      // 3. Use the new, simplified route (no deptName in the URL)
       const res = await axios.get(`http://localhost:5001/api/subjects/semester/${semester}`);
       setSubjects(res.data);
     } catch (err) {
@@ -44,7 +41,6 @@ export default function SubjectManagement() {
         </button>
         <h1 className="text-3xl font-extrabold text-gray-900 mb-8">Manage Subjects: {deptName}</h1>
 
-        {/* Semester Tabs */}
         <div className="mb-8 flex flex-wrap gap-2">
           {semestersList.map(sem => (
             <button
@@ -59,7 +55,6 @@ export default function SubjectManagement() {
           ))}
         </div>
 
-        {/* Subjects Table */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>

@@ -5,7 +5,6 @@ const subjectSchema = new mongoose.Schema({
   subjectName: { type: String, required: true },
   department: { type: String, required: true },
   semester: { type: String, required: true },
-  // Mapping each section to a specific faculty member
   assignments: [
     {
       section: { type: String, required: true },

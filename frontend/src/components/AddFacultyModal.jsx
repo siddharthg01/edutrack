@@ -2,15 +2,14 @@ import { useState } from 'react';
 import axios from 'axios';
 
 export default function AddFacultyModal({ deptName, closeModal, refreshData }) {
-  // Initialize state with empty values. Department is auto-filled from props.
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     password: '',
     department: deptName, 
-    designation: 'Assistant Professor', // Default enum value
-    degree: 'MTech',                    // Default enum value
-    assignedSections: []                // Empty array as sections will be given later
+    designation: 'Assistant Professor', 
+    degree: 'MTech',                    
+    assignedSections: []                
   });
 
   const [loading, setLoading] = useState(false);
@@ -27,8 +26,8 @@ export default function AddFacultyModal({ deptName, closeModal, refreshData }) {
 
     try {
       await axios.post('http://localhost:5001/api/faculty', formData);
-      refreshData(); // Refresh the table
-      closeModal();  // Close the popup
+      refreshData(); 
+      closeModal();  
     } catch (err) {
       setError(err.response?.data?.message || "Failed to add faculty.");
     } finally {
@@ -44,7 +43,7 @@ export default function AddFacultyModal({ deptName, closeModal, refreshData }) {
         {error && <div className="mb-4 p-3 bg-red-100 text-red-700 rounded text-sm">{error}</div>}
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          {/* Read-Only Department Field */}
+          
           <div>
             <label className="block text-sm font-semibold text-gray-600 mb-1">Department</label>
             <input 
@@ -80,7 +79,6 @@ export default function AddFacultyModal({ deptName, closeModal, refreshData }) {
             </div>
           </div>
 
-          {/* Account Credentials */}
           <div className="mt-2 border-t pt-4">
             <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3">Portal Credentials</h3>
             <div className="flex flex-col gap-3">

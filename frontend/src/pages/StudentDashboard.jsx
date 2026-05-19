@@ -36,7 +36,6 @@ export default function StudentDashboard() {
       <Navbar />
       
       <main className="p-8 max-w-7xl mx-auto">
-        {/* Student Profile Header */}
         <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 mb-8 flex flex-col md:flex-row items-center gap-6">
           <div className="bg-indigo-100 w-24 h-24 rounded-full flex items-center justify-center text-indigo-600 text-4xl font-bold">
             {user.name.charAt(0).toUpperCase()}
@@ -60,12 +59,10 @@ export default function StudentDashboard() {
 
         <h2 className="text-2xl font-bold text-gray-800 mb-6">Academic Performance</h2>
 
-        {/* Academic Subject Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {analytics.map((sub, idx) => (
             <div key={idx} className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100 overflow-hidden flex flex-col">
               
-              {/* Subject Header */}
               <div className="bg-gray-50 p-5 border-b border-gray-100">
                 <div className="flex justify-between items-start mb-2">
                   <h3 className="text-lg font-bold text-gray-900 truncate pr-4" title={sub.subjectName}>
@@ -80,10 +77,8 @@ export default function StudentDashboard() {
                 </p>
               </div>
 
-              {/* Stats Body */}
               <div className="p-5 flex-grow grid grid-cols-2 gap-4">
                 
-                {/* Attendance Stat */}
                 <div className="flex flex-col justify-center items-center p-3 bg-gray-50 rounded-xl">
                   <span className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Attendance</span>
                   <span className={`text-2xl font-black ${
@@ -97,7 +92,6 @@ export default function StudentDashboard() {
                   </span>
                 </div>
 
-                {/* CIE Average Stat */}
                 <div className="flex flex-col justify-center items-center p-3 bg-gray-50 rounded-xl">
                   <span className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">CIE Avg</span>
                   <span className={`text-2xl font-black ${
@@ -117,7 +111,6 @@ export default function StudentDashboard() {
                 </div>
               </div>
 
-              {/* CIE Marks Breakdown */}
               <div className="bg-gray-50 px-5 py-3 border-t border-gray-100 flex justify-between text-sm">
                 <div className="text-center w-1/3 border-r border-gray-200">
                   <span className="block text-xs text-gray-400">CIE 1</span>

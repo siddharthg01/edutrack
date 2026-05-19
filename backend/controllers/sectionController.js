@@ -1,6 +1,5 @@
 const Section = require('../models/Section');
 
-// Fetch sections based on department, year, and semester
 exports.getSections = async (req, res) => {
   try {
     const { department, year, semester } = req.query;
@@ -11,7 +10,6 @@ exports.getSections = async (req, res) => {
   }
 };
 
-// Create a new section dynamically
 exports.createSection = async (req, res) => {
   try {
     const { name, department, year, semester } = req.body;

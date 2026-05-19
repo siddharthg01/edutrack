@@ -6,13 +6,13 @@ export default function EditStudentModal({ student, closeModal, refreshData }) {
     name: student.name,
     usn: student.usn,
     email: student.email,
-    password: student.decryptedPassword || '', // Pre-fill with decrypted password
+    password: student.decryptedPassword || '', 
     department: student.department,
     semester: student.semester,
     section: student.section
   });
 
-  const [showPassword, setShowPassword] = useState(false); // 👁️ Toggle State
+  const [showPassword, setShowPassword] = useState(false); 
   const [loading, setLoading] = useState(false);
 
   const handleUpdate = async (e) => {
@@ -56,7 +56,6 @@ export default function EditStudentModal({ student, closeModal, refreshData }) {
             <input type="email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="w-full p-2.5 rounded-lg border focus:ring-2 focus:ring-blue-100 outline-none" required />
           </div>
 
-          {/* 👁️ PASSWORD FIELD WITH TOGGLE */}
           <div>
             <label className="block text-sm font-bold text-gray-700 mb-1">Password</label>
             <div className="relative">

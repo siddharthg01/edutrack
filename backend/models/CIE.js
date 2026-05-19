@@ -11,7 +11,6 @@ const cieSchema = new mongoose.Schema({
   cie3: { type: Number, default: null }
 }, { timestamps: true });
 
-// Ensure this uses 'subject', NOT 'subjectId'
 cieSchema.index({ studentId: 1, subject: 1 }, { unique: true });
 
 module.exports = mongoose.model('CIE', cieSchema);

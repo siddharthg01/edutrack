@@ -14,23 +14,18 @@ export default function LecturerCIEPage() {
   useEffect(() => {
     const fetchClassData = async () => {
       try {
-        // 1. Fetch Students
         const studentRes = await axios.get(`http://localhost:5001/api/students`, {
           params: { semester, section }
         });
         const studentsList = studentRes.data;
         setStudents(studentsList);
 
-        // 2. Fetch Existing CIE Marks for this class
         const cieRes = await axios.get(`http://localhost:5001/api/lecturer/cie`, {
           params: { subject: decodedSubject, semester, section }
         });
         const existingMarks = cieRes.data;
-
-        // 3. Map existing marks to the students, or leave blank if none exist
         const initial = {};
         studentsList.forEach(s => {
-          // Look for this student's record in the database response
           const record = existingMarks.find(m => m.studentId === s._id);
           
           initial[s._id] = {

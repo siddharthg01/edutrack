@@ -1,13 +1,11 @@
 const mongoose = require('mongoose');
 
-// ... existing imports ...
 const facultySchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true },
-  password: { type: String, required: true }, // This will now store the bcrypt hash
-  encryptedPassword: { type: String, required: true }, // This stores the AES encrypted string
+  password: { type: String, required: true }, 
+  encryptedPassword: { type: String, required: true }, 
   department: { type: String, required: true },
-  // ... (keep designation, degree, and assignedSections exactly the same)
   designation: { 
     type: String, 
     enum: ['Assistant Professor', 'Associate Professor', 'Professor'], 

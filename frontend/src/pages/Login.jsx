@@ -5,7 +5,7 @@ import axios from 'axios';
 export default function Login() {
   const [loginId, setLoginId] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false); // 👁️ NEW: Toggle State
+  const [showPassword, setShowPassword] = useState(false); 
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
@@ -16,7 +16,6 @@ export default function Login() {
     setIsLoading(true);
 
     try {
-      // Send the loginId and password to our unified auth endpoint
       const res = await axios.post('http://localhost:5001/api/auth/login', { 
         loginId: loginId.trim(), 
         password 
@@ -24,10 +23,8 @@ export default function Login() {
 
       const { user } = res.data;
       
-      // Save session
       localStorage.setItem('user', JSON.stringify(user));
 
-      // 🚦 The Traffic Director: Route based on Role
       if (user.role === 'Super Admin' || user.role === 'Controller of Academics') {
         navigate('/dashboard');
       } else if (user.role === 'Lecturer') {
@@ -76,11 +73,10 @@ export default function Login() {
             <label className="block text-sm font-bold text-gray-700 mb-1">Password</label>
             <div className="relative">
               <input 
-                type={showPassword ? "text" : "password"} // 👁️ Dynamic Type
+                type={showPassword ? "text" : "password"} 
                 placeholder="••••••••" 
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                // Added pr-16 (padding-right) so long passwords don't hide behind the button
                 className="w-full px-4 py-3 pr-16 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200 transition-all outline-none"
                 required
               />
@@ -88,7 +84,7 @@ export default function Login() {
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-blue-600 font-bold text-sm transition-colors"
-                tabIndex="-1" // Prevents the tab key from focusing the toggle button, keeping form navigation smooth
+                tabIndex="-1" 
               >
                 {showPassword ? "HIDE" : "SHOW"}
               </button>
